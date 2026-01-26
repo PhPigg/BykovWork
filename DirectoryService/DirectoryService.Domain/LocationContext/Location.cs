@@ -10,7 +10,7 @@ namespace DirectoryService.Domain.LocationContext
         public Location(
         LocationId id,
         LocationAddress address,
-        LocationName name,
+        CorrectName name,
         IanaTimeZone timeZone,
         EntityLifeTime lifeTime
     )
@@ -30,7 +30,7 @@ namespace DirectoryService.Domain.LocationContext
 
         
         public static Location Create(Guid id, string address, string name,
-            string timezone, DateTime createdAt, DateTime updateAt)
+            string timezone, DateTime createdAt, DateTime updatedAt)
         {
             if (id == Guid.Empty)
                 throw new ArgumentException("Идентификатор не может быть пустым.", nameof(id));
@@ -41,19 +41,19 @@ namespace DirectoryService.Domain.LocationContext
             if (string.IsNullOrWhiteSpace(address))
                 throw new ArgumentException("Адрес локации не может быть пустым.", nameof(address));
 
-            if (createdAT == DateTime.MinValue || createdAT == DateTime.MaxValue)
-                throw new ArgumentException("Некорректное значение даты создания.", nameof(createdAT));
+            if (createdAt == DateTime.MinValue || createdAt == DateTime.MaxValue)
+                throw new ArgumentException("Некорректное значение даты создания.", nameof(createdAt));
 
-            if (updatedAT == DateTime.MinValue || updatedAT == DateTime.MaxValue)
+            if (updatedAt == DateTime.MinValue || updatedAt == DateTime.MaxValue)
                 throw new ArgumentException(
                     "Некорректное значение даты обновления.",
-                    nameof(updatedAT)
+                    nameof(updatedAt)
                 );
 
-            ValidateIanaTimeZone(timeZone);
+            ValidateIanaTimeZone(timezone);
 
             // после всех проверок создаем и возвращаем объект Location
-            return new Location(id, address, name, timeZone, createdAT, updatedAT);
+            return new Location(id, address, name, timezone, createdAt, updatedAt);
         }
     }
 }
