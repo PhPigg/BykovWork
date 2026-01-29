@@ -1,45 +1,21 @@
-﻿using DirectoryService.Domain.Common;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using DirectoryService.Domain.Common;
 
 namespace DirectoryService.Domain.LocationContext
 {
     public class Location
     {
-        private Guid id;
-        private string address;
-        private string name;
-        private string timezone;
-        private DateTime createdAt;
-        private DateTime updatedAt;
-
-        // конструктор
-        public Location(
-        LocationId id,
-        LocationAddress address,
-        CorrectName name,
-        IanaTimeZone timeZone,
-        EntityLifeTime lifeTime
-    )
-       
+        public Location(LocationId id, CorrectName name, LocationAddress address, EntityLifeTime lifeTime, IanaTimeZone timeZone)
         {
             Id = id;
-            Address = address;
             Name = name;
-            TimeZone = timeZone;
+            Address = address;
             LifeTime = lifeTime;
+            TimeZone = timeZone;
         }
 
-        public Location(Guid id, string address, string name, string timezone, DateTime createdAt, DateTime updatedAt)
-        {
-            this.id = id;
-            this.address = address;
-            this.name = name;
-            this.timezone = timezone;
-            this.createdAt = createdAt;
-            this.updatedAt = updatedAt;
-        }
 
         public LocationId Id { get; }
         public CorrectName Name { get; }
@@ -50,6 +26,7 @@ namespace DirectoryService.Domain.LocationContext
 
         
         
+<<<<<<< HEAD
         public static Location Create(Guid id, string address, string name,
             string timezone, DateTime createdAt, DateTime updatedAt)
         {
@@ -117,5 +94,7 @@ namespace DirectoryService.Domain.LocationContext
                    part.All(c => char.IsLetterOrDigit(c) || c == '_' || c == '-');
 >>>>>>> f19e3f9 (Metod Validate)
         }
+=======
+>>>>>>> 621f1e5 (depart)
     }
 }
